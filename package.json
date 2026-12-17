@@ -1,9 +1,10 @@
 {
   "name": "@galaxy-stack/orbit-observability",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Observability for Orbit - OpenTelemetry tracing, Prometheus metrics, structured logging",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -11,23 +12,26 @@
     }
   },
   "scripts": {
-    "build": "bun build ./src/index.ts --outdir ./dist --target bun --packages external",
+    "build": "rm -rf ./dist && bun build ./src/index.ts --outdir ./dist --target bun --packages external",
     "build:types": "bash scripts/build-types.sh",
+    "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist",
+    "test": "bun test",
     "changeset": "changeset"
   },
   "dependencies": {
-    "@galaxy-stack/orbit-core": "^0.2.0",
-    "@galaxy-stack/orbit-common": "^0.1.13"
-  },
-  "peerDependencies": {
-    "reflect-metadata": "^0.2.0"
+    "@galaxy-stack/orbit-core": "^0.3.0",
+    "@galaxy-stack/orbit-common": "^0.2.0"
   },
   "devDependencies": {
     "@types/bun": "latest",
     "typescript": "^5.0.0",
     "reflect-metadata": "^0.2.2",
-    "@changesets/cli": "^2.27.0"
+    "@changesets/cli": "^2.27.0",
+    "@types/node": "^22.0.0"
+  },
+  "peerDependencies": {
+    "reflect-metadata": "^0.2.0"
   },
   "author": "Orbit Team",
   "license": "MIT",
@@ -36,14 +40,15 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/galaxy-orbit/orbit-observability.git"
   },
+  "homepage": "https://galaxy-orbit-framework.vercel.app",
   "bugs": {
-    "url": "https://github.com/galaxy-orbit/orbit-cli/issues"
-  },
-  "homepage": "https://galaxy-orbit-framework.vercel.app"
+    "url": "https://github.com/galaxy-orbit/orbit-observability/issues"
+  }
 }

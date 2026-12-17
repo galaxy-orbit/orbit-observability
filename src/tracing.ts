@@ -308,13 +308,30 @@ export class BatchExporter implements SpanExporter {
     const spansToSend = this.batch.splice(0, this.batchSize);
 
     try {
+      // Serialize explicitly: live Span instances hold a private back-reference
+      // to the Tracer (which retains recorded spans), so a raw JSON.stringify
+      // would throw on the circular structure and silently drop every batch.
+      const serialized = spansToSend.map((span) => ({
+        traceId: span.context.traceId,
+        spanId: span.context.spanId,
+        parentSpanId: span.context.parentSpanId,
+        name: span.name,
+        kind: span.kind,
+        startTime: span.startTime,
+        endTime: span.endTime,
+        duration: span.endTime ? span.endTime - span.startTime : 0,
+        attributes: span.attributes,
+        events: span.events,
+        status: span.status,
+      }));
+
       await fetch(this.endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           ...this.headers,
         },
-        body: JSON.stringify({ spans: spansToSend }),
+        body: JSON.stringify({ spans: serialized }),
       });
     } catch (error) {
       console.error('Failed to export spans:', error);
